@@ -58,10 +58,10 @@ def arquitectura():
         'DonAR en AWS Amplify (us-east-1)',
         filename=str(OUT / 'arquitectura'),
         show=False,
-        direction='LR',
-        graph_attr={**GRAPH, 'ranksep': '1.3', 'nodesep': '0.9'},
-        node_attr=NODE,
-        edge_attr=EDGE,
+        direction='TB',
+        graph_attr={**GRAPH, 'ranksep': '0.8', 'nodesep': '1.0', 'fontsize': '24'},
+        node_attr={**NODE, 'fontsize': '14'},
+        edge_attr={**EDGE, 'fontsize': '13'},
     ):
         with Cluster('Personas', graph_attr=EXT_BOX):
             visitante = Users('Visitante\n(sin cuenta)')
@@ -78,8 +78,8 @@ def arquitectura():
                 ssr = Nextjs('Next.js 16\nrender en servidor')
 
             with Cluster('Backend del entorno (una rama por entorno)', graph_attr=BACKEND_BOX):
-                auth = SamlToken('Auth (Better Auth gestionado)\nmanda el mail de verificación\n(remitente compartido)')
-                api = GenericSDK('Data API\n(compatible con PostgREST)')
+                auth = SamlToken('Auth (Better Auth)\n+ mails de verificación')
+                api = GenericSDK('Data API\n(PostgREST)')
                 db = PostgreSQL('PostgreSQL 17\nRLS en cada tabla')
 
             logs = CloudwatchLogs('CloudWatch Logs')
@@ -87,7 +87,13 @@ def arquitectura():
         for persona in (visitante, donante, personal):
             persona >> Edge(color=GREY) >> navegador
 
-        navegador >> Edge(label='páginas (HTTPS)') >> firewall >> cdn >> ssr
+        # Los tres pasos del hosting en una fila: flechas invisibles los ponen a la misma altura y la
+        # cadena visible no impone orden vertical (constraint=false).
+        navegador >> Edge(label='páginas (HTTPS)') >> firewall
+        navegador >> Edge(style='invis') >> cdn
+        navegador >> Edge(style='invis') >> ssr
+        firewall >> Edge(constraint='false') >> cdn
+        cdn >> Edge(constraint='false') >> ssr
         ssr >> Edge(label='portada: stock y colectas\n(clave publicable, rol anon)', color=BLUE) >> api
         navegador >> Edge(label='ingresar / registrarse', color=RED) >> auth
         navegador >> Edge(label='perfil, turnos, panel del banco\n(clave publicable + token)', color=RED, style='bold') >> api

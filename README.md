@@ -30,7 +30,7 @@ la fase 2.
 
 ## Arquitectura
 
-![DonAR en AWS Amplify: las personas usan el navegador; las páginas pasan por el firewall, la CDN y el render de Next.js; los datos van a la Data API, que consulta PostgreSQL con RLS](docs/img/arquitectura.png)
+[![DonAR en AWS Amplify: las personas usan el navegador; las páginas pasan por el firewall, la CDN y el render de Next.js; los datos van a la Data API, que consulta PostgreSQL con RLS](docs/img/arquitectura.png)](docs/img/arquitectura.png)
 
 Next.js sobre **AWS Amplify (Gen 3)**, en el plan gratuito: hosting con CDN y firewall gestionado,
 PostgreSQL 17 con row level security en todas las tablas, login con mail verificado y una Data
