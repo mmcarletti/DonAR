@@ -182,7 +182,7 @@ def avisos():
             api = GenericSDK('Data API')
             db = PostgreSQL('PostgreSQL\nstock, donantes,\ndonaciones')
 
-        with Cluster('Fase 2 · avisos (en preview, apagada)', graph_attr=FUTURE_BOX):
+        with Cluster('Fase 2 · avisos (activa en preview)', graph_attr=FUTURE_BOX):
             sched = EventbridgeScheduler('EventBridge Scheduler\n(cada mañana)')
             fn = Lambda('Lambda "avisos"\nquién necesita aviso')
             ses = SES('Amazon SES\nremitente propio verificado')

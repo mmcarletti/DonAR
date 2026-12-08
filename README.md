@@ -26,7 +26,7 @@ DonAR ayuda a que quien dona una vez vuelva a donar:
 **Estado:** en desarrollo. La primera provincia cargada es Córdoba, con el banco de sangre de
 Capital y las colectas oficiales de diciembre de 2026. **El stock que se muestra es de
 demostración** hasta que un banco lo cargue en DonAR. Los avisos por mail (cuando falta tu grupo y cuando ya
-podés volver a donar) están construidos y en prueba.
+podés volver a donar) están activos en el entorno de prueba.
 
 ## Arquitectura
 

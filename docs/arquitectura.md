@@ -173,7 +173,7 @@ quedan en tu máquina; nada se copia a la nube.
 - **Aparte:** los logs de CloudWatch (5 GB gratis por mes) y, en la fase 2, SES, Lambda y Bedrock,
   que se cobran por uso.
 
-## 8. Fase 2: avisos por mail (creada en preview, todavía apagada)
+## 8. Fase 2: avisos por mail (activa en preview)
 
 ![Fase 2: EventBridge Scheduler dispara cada mañana una Lambda que lee la Data API con permisos de servidor y manda avisos por Amazon SES; un asistente en Bedrock responde dudas solo con criterios oficiales](img/avisos.png)
 
@@ -189,8 +189,10 @@ quedan en tu máquina; nada se copia a la nube.
   - **La Lambda tiene lo mínimo:** sus logs, `amplifygen3:Connect` sobre una sola rama del backend
     (entra como `service_role` firmando con IAM) y `ses:SendEmail` solo desde el remitente. Los
     logs no tienen mails ni nombres.
-  - **Estado:** creada en preview en modo prueba (`DRY_RUN`) y con la tarea diaria apagada. SES
-    está en sandbox: solo manda a direcciones verificadas.
+  - **Estado:** activa en preview: corre todos los días a las 9 (hora de Córdoba) y manda de
+    verdad. Probada con un envío real el 8/12/2026. SES está en sandbox (solo manda a direcciones
+    verificadas, hasta 200 por día) y el remitente es una dirección de Gmail, así que los avisos
+    llegan a spam: para donantes reales hacen falta un dominio propio con DKIM y salir del sandbox.
   - Pruebas: [`scripts/test-avisos.sh`](../scripts/test-avisos.sh) (seis donantes, cada regla).
 - **"¿Puedo donar?":** un asistente en Bedrock que responde dudas (tatuajes, medicamentos) **solo
   con los criterios oficiales**, citando la fuente y derivando siempre al banco.
@@ -203,6 +205,10 @@ quedan en tu máquina; nada se copia a la nube.
   hospitales del interior con hemoterapia, hasta tener una fuente con su nombre y dirección.
 - **Los mosaicos de OpenStreetMap** alcanzan para una demo, pero su política no admite tráfico
   grande. Si DonAR crece, hay que pasar a Amazon Location u otro proveedor.
+- **Los avisos llegan a spam** mientras el remitente sea una dirección de Gmail enviada desde SES.
+  Hace falta un dominio propio (con DKIM de SES) y pedir a AWS salir del sandbox.
+- **Si un envío falla** (por ejemplo, un destinatario no verificado en el sandbox), el aviso queda
+  registrado igual y no se reintenta: se prefiere perder un aviso a mandarlo en loop.
 - **Los mails del login** salen del remitente compartido de Amplify, con un máximo de 100 por día
   por cuenta y región. Para más, hace falta un servidor SMTP propio.
 - **El alta del personal de un banco** la hace el administrador con una fila en `bank_staff` (ver
