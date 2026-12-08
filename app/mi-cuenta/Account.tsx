@@ -124,7 +124,7 @@ export default function Account() {
     return (
       <section className="card">
         <h1>Tu perfil de donante</h1>
-        <p className="lead">Con esto te avisamos cuando falte tu grupo y calculamos cuándo podés volver a donar.</p>
+        <p className="lead">Con esto te mostramos si falta tu grupo cerca tuyo y calculamos cuándo podés volver a donar.</p>
         <ProfileForm
           withConsent
           defaultName={state.name}

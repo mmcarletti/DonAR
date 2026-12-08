@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist } from 'next/font/google'
+import { Figtree } from 'next/font/google'
 import './globals.css'
 
-const sans = Geist({ variable: '--font-sans', subsets: ['latin'] })
+const sans = Figtree({ variable: '--font-sans', subsets: ['latin'] })
 
 export const metadata: Metadata = {
   title: 'DonAR · Doná sangre donde hace falta',
@@ -11,10 +11,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fbf8f6' },
-    { media: '(prefers-color-scheme: dark)', color: '#16110f' },
-  ],
+  themeColor: '#ffffff',
+  colorScheme: 'light',
 }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

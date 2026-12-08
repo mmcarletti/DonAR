@@ -14,7 +14,7 @@ documenta no aparecen como cajas propias.
 [![DonAR en AWS Amplify: las personas usan el navegador; las páginas pasan por el firewall, la CDN y el render de Next.js; los datos van a la Data API, que consulta PostgreSQL con RLS](img/arquitectura.png)](img/arquitectura.png)
 
 - **Hosting.** Cada pedido de página pasa por el **firewall gestionado** (reglas administradas de
-  AWS WAF), la **CDN global** con certificado de AWS Certificate Manager y el **render de Next.js
+  AWS WAF), la **CDN global** (CloudFront, según las cabeceras de las respuestas) con certificado de AWS Certificate Manager y el **render de Next.js
   en el servidor**. Los logs van a **CloudWatch Logs**.
 - **Backend del entorno.** Cada entorno (`preview`, `production`) tiene su propia rama de backend,
   con su base, sus usuarios y su URL:

@@ -74,7 +74,7 @@ def arquitectura():
         with Cluster('AWS Amplify · app "donar"', graph_attr=AWS_BOX):
             with Cluster('Hosting', graph_attr=AWS_BOX):
                 firewall = WAF('Firewall gestionado\n(AWS WAF)')
-                cdn = Amplify('CDN global\n+ certificado')
+                cdn = Amplify('CDN global (CloudFront)\n+ certificado')
                 ssr = Nextjs('Next.js 16\nrender en servidor')
 
             with Cluster('Backend del entorno (una rama por entorno)', graph_attr=BACKEND_BOX):

@@ -123,6 +123,11 @@ export default function BankPanel() {
 
   const { bank, banks } = state
 
+  async function signOut() {
+    await backend().auth.signOut()
+    router.replace('/')
+  }
+
   async function act(fn: () => PromiseLike<{ error: unknown }>, ok: string) {
     const { error } = await fn()
     setNotice(error ? 'No se pudo guardar. Probá de nuevo.' : ok)
@@ -135,6 +140,12 @@ export default function BankPanel() {
         <div>
           <p className="muted small-inline">Panel del banco</p>
           <h1>{bank.name}</h1>
+          <p className="small-inline">
+            <Link href="/mi-cuenta">Mi cuenta</Link> ·{' '}
+            <button className="btn-link" onClick={signOut}>
+              Cerrar sesión
+            </button>
+          </p>
         </div>
         {banks.length > 1 && (
           <label className="picker">

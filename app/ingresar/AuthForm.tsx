@@ -93,7 +93,7 @@ export default function AuthForm() {
       )}
       {mode === 'signup' && (
         <p className="lead">
-          Te avisamos cuando falte tu grupo cerca tuyo y te recordamos cuándo podés volver a donar.
+          Mirá si falta tu grupo, reservá tu turno y sabé cuándo podés volver a donar.
         </p>
       )}
 

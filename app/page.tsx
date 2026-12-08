@@ -45,20 +45,39 @@ async function ProvinceView() {
   return (
     <>
       <section className="hero">
-        <h1>
-          {groups.length ? (
-            <>
-              Hoy en Córdoba falta sangre <span className="hero-groups">{groups.map(show).join(', ')}</span>
-            </>
-          ) : (
-            'Hoy en Córdoba el stock está cubierto'
-          )}
-        </h1>
-        <p className="lead">
-          Desde 2026 ninguna familia tiene que salir a buscar donantes para una cirugía. Ahora la sangre depende de
-          quienes donamos por voluntad propia{critical.length ? `, y el ${critical.map(show).join(' y ')} está en nivel crítico` : ''}.
-        </p>
-        {banks.some((b) => b.is_demo) && <p className="demo-pill">Stock de demostración</p>}
+        <div className="hero-text">
+          <h1>
+            {groups.length ? (
+              <>
+                Hoy en Córdoba falta sangre <span className="hero-groups">{groups.map(show).join(', ')}</span>
+              </>
+            ) : (
+              'Hoy en Córdoba el stock está cubierto'
+            )}
+          </h1>
+          <p className="lead">
+            Desde 2026 ninguna familia tiene que salir a buscar donantes para una cirugía. Ahora la sangre depende de
+            quienes donamos por voluntad propia{critical.length ? `, y el ${critical.map(show).join(' y ')} está en nivel crítico` : ''}.
+          </p>
+          {banks.some((b) => b.is_demo) && <p className="demo-pill">Stock de demostración</p>}
+        </div>
+        <ol className="steps" aria-label="Cómo funciona">
+          <li>
+            <span className="step-n">1</span>
+            <strong>Mirá qué falta</strong>
+            <span>El stock de cada banco, grupo por grupo.</span>
+          </li>
+          <li>
+            <span className="step-n">2</span>
+            <strong>Reservá tu turno</strong>
+            <span>En el banco o en una colecta cerca tuyo.</span>
+          </li>
+          <li>
+            <span className="step-n">3</span>
+            <strong>Volvé a donar</strong>
+            <span>DonAR te dice cuándo podés: cada 2 meses.</span>
+          </li>
+        </ol>
       </section>
 
       <div className="grid">
