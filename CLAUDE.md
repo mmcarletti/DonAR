@@ -1,0 +1,47 @@
+# DonAR
+
+App para donantes de sangre voluntarios en Argentina. Desde la Resolución 536/2026 ya no se puede
+exigir a las familias que consigan donantes de reposición, y el sistema depende solo de donantes
+voluntarios y habituales. DonAR muestra qué grupos le faltan a cada banco de sangre cercano, avisa
+al donante cuando falta su grupo, le reserva turno y le recuerda cuándo puede volver a donar.
+
+@AGENTS.md
+
+## Reglas (no negociables)
+
+1. **Sin atribución a Claude.** Nada de `Co-Authored-By`, "Generated with Claude Code" ni links de
+   sesión en commits, PRs ni archivos. Los commits van a nombre del autor del repo, con su
+   identidad noreply de GitHub (configurada solo en este repo).
+2. **El repo es público.** Nada de secretos, account IDs, ARNs, URLs de backend ni claves en el
+   código. `.secrets/`, `amplify.local.json`, `.amplify/` y `.env*` están en `.gitignore`.
+3. **Nada se crea en AWS sin OK explícito.** Antes de `aws amplifygen3 create`, `deploy`,
+   integraciones o cualquier recurso: `aws sts get-caller-identity --profile f1var`, mostrar qué se
+   crea y esperar el OK. Borrar una app es permanente (base, backups y usuarios).
+4. **Cuidar los créditos:** plan Basic de Amplify (USD 0), nada prendido 24/7. El backend se apaga
+   solo a los 5 min sin uso; en Basic se pausa a los 7 días sin uso y se reactiva con
+   `aws amplifygen3 backend resume`.
+5. **Datos de salud:** guardar lo mínimo (grupo, zona, contacto, fechas de donación), con
+   consentimiento explícito y RLS en todas las tablas. La app **no reemplaza la evaluación médica**
+   del banco de sangre: cualquier criterio de aptitud se cita de la fuente oficial y deriva al banco.
+6. **Stock de demostración marcado como tal.** Mientras no haya un banco real cargando datos, el
+   stock se muestra con la etiqueta "datos de demostración".
+7. Responder en español rioplatense.
+
+## Desarrollo
+
+```bash
+npm ci
+aws amplifygen3 local run      # backend local (Docker) + migraciones + next dev en :3000
+npm run lint && npm run build
+```
+
+- Amplify **Gen 3** (`amplify.jsonc`, `aws amplifygen3`). No usar comandos de Gen 2
+  (`npx ampx`, `npm create amplify`).
+- Tablas: `aws amplifygen3 local migration create --description "..."` y SQL en `migrations/`,
+  siempre con `enable row level security`, políticas y `grant` explícitos.
+- Región: us-east-1 (Amplify Gen 3 no está en sa-east-1). Perfil AWS: `f1var`.
+
+## Criterios oficiales usados
+
+- Intervalo mínimo entre donaciones de sangre entera: 2 meses. Máximo por año: 4 (hombres) y
+  3 (mujeres). Fuente: argentina.gob.ar/salud/donarsangre/preguntas.
