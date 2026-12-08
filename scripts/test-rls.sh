@@ -25,8 +25,8 @@ cleanup() {
 trap cleanup EXIT
 
 signup() { # email nombre -> imprime el JWT
-  curl -s -X POST "$API/auth/sign-up/email" -H "apikey: $KEY" -H 'content-type: application/json' \
-    -d "$(jq -n --arg e "$1" --arg p "$PASS" --arg n "$2" '{email:$e,password:$p,name:$n}')" >/dev/null
+  # Se crean ya verificados: el backend exige verificar el mail antes de ingresar.
+  printf %s "$PASS" | aws amplifygen3 local backend user create --email "$1" --name "$2" --email-verified >/dev/null
   curl -s -c "$JAR/$2" -X POST "$API/auth/sign-in/email" -H "apikey: $KEY" -H 'content-type: application/json' \
     -d "$(jq -n --arg e "$1" --arg p "$PASS" '{email:$e,password:$p}')" >/dev/null
   curl -s -b "$JAR/$2" -H "apikey: $KEY" "$API/auth/token" | jq -r '.token'

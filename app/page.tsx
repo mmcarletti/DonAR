@@ -1,23 +1,18 @@
 import { Suspense } from 'react'
 import { connection } from 'next/server'
-import { getProvinceData, type BloodGroup } from '@/lib/data'
+import { getProvinceData } from '@/lib/data'
+import { showGroup as show, type BloodGroup } from '@/lib/blood'
 import { directionsUrl, formatDay, formatTime, relativeDay } from '@/lib/format'
 import MapLoader from './components/MapLoader'
 import NeedsPanel from './components/NeedsPanel'
+import SiteHeader from './components/SiteHeader'
 
 const PROVINCE = 'Córdoba'
-const show = (g: string) => g.replace('-', '−')
 
 export default function Home() {
   return (
     <main className="wrap">
-      <header className="top">
-        <p className="brand">
-          <span className="drop" aria-hidden="true" />
-          DonAR
-        </p>
-        <p className="muted">Córdoba</p>
-      </header>
+      <SiteHeader />
 
       <Suspense fallback={<Skeleton />}>
         <ProvinceView />

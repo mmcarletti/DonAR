@@ -1,9 +1,9 @@
 import 'server-only'
 import { createClientFromEnv } from '@aws-amplifygen3/backend-client-js'
-import type { Database, Tables } from './db.types'
+import type { Tables } from './db.types'
+import { BLOOD_GROUPS, type BloodGroup, type StockLevel } from './blood'
 
-export type BloodGroup = Database['public']['Enums']['blood_group']
-export type StockLevel = Database['public']['Enums']['stock_level']
+export type { BloodGroup, StockLevel }
 
 export type BankWithStock = Pick<
   Tables<'blood_banks'>,
@@ -14,8 +14,6 @@ export type Drive = Pick<
   Tables<'blood_drives'>,
   'id' | 'place_name' | 'address' | 'city' | 'lat' | 'lng' | 'starts_at' | 'ends_at' | 'source_url'
 >
-
-export const BLOOD_GROUPS: BloodGroup[] = ['0-', '0+', 'A-', 'A+', 'B-', 'B+', 'AB-', 'AB+']
 
 // Cliente anónimo (clave publicable): solo ve lo que RLS deja ver a cualquiera.
 function backend() {

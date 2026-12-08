@@ -1,9 +1,8 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
-import type { BankWithStock, BloodGroup, StockLevel } from '@/lib/data'
-
-const GROUPS: BloodGroup[] = ['0-', '0+', 'A-', 'A+', 'B-', 'B+', 'AB-', 'AB+']
+import type { BankWithStock } from '@/lib/data'
+import { BLOOD_GROUPS as GROUPS, showGroup as show, type BloodGroup, type StockLevel } from '@/lib/blood'
 const STORAGE_KEY = 'donar.grupo'
 const CHANGED = 'donar:grupo'
 
@@ -31,8 +30,6 @@ const LEVEL: Record<StockLevel, { label: string; icon: string; cls: string }> = 
   normal: { label: 'Normal', icon: '✓', cls: 'lvl-normal' },
 }
 
-// Se muestra "0−" con signo menos tipográfico; el dato sigue siendo "0-".
-const show = (g: string) => g.replace('-', '−')
 
 export default function NeedsPanel({ bank }: { bank: BankWithStock }) {
   const mine = useSyncExternalStore(subscribe, readGroup, () => '' as const)

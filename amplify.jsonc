@@ -12,7 +12,7 @@
   "backend": {
     "auth": {
       "appName": "DonAR",
-      "emailAndPassword": { "enabled": true, "minPasswordLength": 10 }
+      "emailAndPassword": { "enabled": true, "minPasswordLength": 10, "requireEmailVerification": true }
     }
   }
 }

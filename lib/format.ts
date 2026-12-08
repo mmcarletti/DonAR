@@ -33,3 +33,17 @@ export function relativeDay(iso: string, now: Date) {
 export function directionsUrl(lat: number, lng: number) {
   return `https://www.openstreetmap.org/directions?to=${lat}%2C${lng}`
 }
+
+// Fechas sin hora ("2026-12-08", columnas date): se leen como mediodía en Córdoba para que el
+// huso no corra el día.
+export function formatDate(day: string, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric' }) {
+  return new Intl.DateTimeFormat('es-AR', { timeZone: TZ, ...opts }).format(new Date(`${day}T12:00:00-03:00`))
+}
+
+export function todayInCordoba(now = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(now) // AAAA-MM-DD
+}
+
+export function daysBetween(fromDay: string, toDay: string) {
+  return Math.round((Date.parse(`${toDay}T12:00:00Z`) - Date.parse(`${fromDay}T12:00:00Z`)) / 86_400_000)
+}
