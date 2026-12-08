@@ -39,6 +39,13 @@ npm run lint && npm run build
   (`npx ampx`, `npm create amplify`).
 - Tablas: `aws amplifygen3 local migration create --description "..."` y SQL en `migrations/`,
   siempre con `enable row level security`, políticas y `grant` explícitos.
+- **Con `local run` prendido, una migración nueva se aplica apenas se crea, aunque esté vacía.**
+  Escribí el SQL con el stack apagado, o usá `local migration apply --sql "..." --migration-name`.
+  Una migración aplicada no se edita nunca (`checksum_mismatch`): se escribe otra.
+- Datos de referencia por provincia en `seeds/<provincia>.sql` (idempotentes, con la fuente
+  citada): `aws amplifygen3 local backend seed --file seeds/cordoba.sql`. El stock de esos
+  bancos es de demostración (`is_demo = true`).
+- Pruebas de permisos: `scripts/test-rls.sh` (con el stack local prendido).
 - Región: us-east-1 (Amplify Gen 3 no está en sa-east-1). Perfil AWS: `f1var`.
 
 ## Criterios oficiales usados

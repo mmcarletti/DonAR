@@ -75,6 +75,7 @@ export type Database = {
       blood_banks: {
         Row: {
           address: string
+          appointment_channel: string | null
           city: string
           created_at: string
           hours: string | null
@@ -89,6 +90,7 @@ export type Database = {
         }
         Insert: {
           address: string
+          appointment_channel?: string | null
           city: string
           created_at?: string
           hours?: string | null
@@ -103,6 +105,7 @@ export type Database = {
         }
         Update: {
           address?: string
+          appointment_channel?: string | null
           city?: string
           created_at?: string
           hours?: string | null
@@ -114,6 +117,51 @@ export type Database = {
           phone?: string | null
           province?: string
           source_url?: string | null
+        }
+        Relationships: []
+      }
+      blood_drives: {
+        Row: {
+          address: string
+          city: string
+          created_at: string
+          ends_at: string | null
+          id: number
+          lat: number
+          lng: number
+          organizer: string
+          place_name: string
+          province: string
+          source_url: string
+          starts_at: string
+        }
+        Insert: {
+          address: string
+          city: string
+          created_at?: string
+          ends_at?: string | null
+          id?: never
+          lat: number
+          lng: number
+          organizer: string
+          place_name: string
+          province: string
+          source_url: string
+          starts_at: string
+        }
+        Update: {
+          address?: string
+          city?: string
+          created_at?: string
+          ends_at?: string | null
+          id?: never
+          lat?: number
+          lng?: number
+          organizer?: string
+          place_name?: string
+          province?: string
+          source_url?: string
+          starts_at?: string
         }
         Relationships: []
       }
