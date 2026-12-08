@@ -48,6 +48,23 @@ npm run lint && npm run build
 - Pruebas de permisos: `scripts/test-rls.sh` (con el stack local prendido).
 - Región: us-east-1 (Amplify Gen 3 no está en sa-east-1). Perfil AWS: `f1var`.
 
+## Infraestructura (Terraform)
+
+Fuera de Amplify, en `infra/`, con estado en el bucket `donar-tfstate-<cuenta>` (lo crea
+`infra/bootstrap`). Los valores reales van en `terraform.tfvars` y `backend.tfbackend` locales
+(en `.gitignore`; hay `.example`). Perfil `f1var-tf`. Regla 3 de siempre: identidad, plan y OK
+antes de cada apply.
+
+```bash
+npm run build:avisos                      # empaqueta la Lambda en functions/avisos/dist
+cd infra/avisos && terraform init -backend-config=backend.tfbackend && terraform plan
+```
+
+- **Avisos** (`infra/avisos`): Lambda `donar-avisos-<env>` + EventBridge Scheduler + identidad
+  de SES. Arranca con `dry_run = true` y `schedule_enabled = false`. Probar a mano:
+  `aws lambda invoke --function-name donar-avisos-preview --payload '{"dryRun":true}' ...`.
+- La cuenta tiene el mínimo de concurrencia de Lambda (10): no se puede reservar concurrencia.
+
 ## Personal de bancos
 
 Una cuenta pasa a ser personal de un banco con una fila en `bank_staff` (los permisos salen de

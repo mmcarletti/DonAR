@@ -182,11 +182,11 @@ def avisos():
             api = GenericSDK('Data API')
             db = PostgreSQL('PostgreSQL\nstock, donantes,\ndonaciones')
 
-        with Cluster('Fase 2 · a construir', graph_attr=FUTURE_BOX):
+        with Cluster('Fase 2 · avisos (en preview, apagada)', graph_attr=FUTURE_BOX):
             sched = EventbridgeScheduler('EventBridge Scheduler\n(cada mañana)')
             fn = Lambda('Lambda "avisos"\nquién necesita aviso')
             ses = SES('Amazon SES\nremitente propio verificado')
-            bedrock = Bedrock('Bedrock: "¿Puedo donar?"\n(solo criterios oficiales)')
+            bedrock = Bedrock('Bedrock: "¿Puedo donar?"\n(propuesta)')
 
         personal >> Edge(label='marca un grupo\nen crítico', color=RED) >> api >> db
         sched >> Edge(label='dispara') >> fn

@@ -46,3 +46,13 @@ next-env.d.ts
 
 # entorno para generar los diagramas (docs/diagramas.py)
 /.venv-docs/
+
+# terraform: estado y valores reales solo en local
+**/.terraform/
+**/.build/
+*.tfstate
+*.tfstate.*
+**/terraform.tfvars
+**/backend.tfbackend
+**/backend_override.tf
+/functions/avisos/dist/

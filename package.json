@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:avisos": "esbuild functions/avisos/handler.ts --bundle --platform=node --target=node22 --format=esm --outfile=functions/avisos/dist/index.mjs '--external:@aws-sdk/*' \"--banner:js=import { createRequire } from 'module'; const require = createRequire(import.meta.url);\"",
+    "test:rls": "scripts/test-rls.sh",
+    "test:avisos": "scripts/test-avisos.sh"
   },
   "dependencies": {
     "@aws-amplifygen3/auth-js": "^1.0.0",
@@ -21,12 +24,17 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@aws-sdk/client-sesv2": "^3.1186.0",
+    "@aws-sdk/credential-providers": "^3.1186.0",
     "@types/leaflet": "^1.9.23",
     "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "esbuild": "^0.28.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "nodemailer": "^10.6.4",
     "typescript": "^5"
   }
 }

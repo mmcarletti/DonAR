@@ -173,14 +173,25 @@ quedan en tu máquina; nada se copia a la nube.
 - **Aparte:** los logs de CloudWatch (5 GB gratis por mes) y, en la fase 2, SES, Lambda y Bedrock,
   que se cobran por uso.
 
-## 8. Fase 2 (propuesta, no existe todavía)
+## 8. Fase 2: avisos por mail (creada en preview, todavía apagada)
 
 ![Fase 2: EventBridge Scheduler dispara cada mañana una Lambda que lee la Data API con permisos de servidor y manda avisos por Amazon SES; un asistente en Bedrock responde dudas solo con criterios oficiales](img/avisos.png)
 
-- **Avisos por mail:** una tarea diaria (EventBridge Scheduler) dispara una Lambda que busca quién
-  necesita aviso ("falta tu grupo cerca tuyo", "ya podés volver a donar") y lo manda por Amazon
-  SES con un remitente propio verificado. El remitente compartido de Amplify solo manda los mails
-  del login.
+- **Avisos por mail** (código en [`functions/avisos`](../functions/avisos), infraestructura en
+  [`infra/avisos`](../infra/avisos)): EventBridge Scheduler dispara cada mañana una Lambda que
+  pregunta a la base quién necesita aviso y lo manda por Amazon SES:
+  - **"Falta tu grupo":** su grupo está bajo o crítico en un banco de su provincia **que carga stock
+    real** (nunca por stock de demostración), ya puede donar, no tiene turno y no recibió otro en 7
+    días.
+  - **"Ya podés volver a donar":** pasó el intervalo desde su última donación.
+  - Solo a mails verificados y con los avisos activados. Cada aviso se registra en
+    `notifications` **antes** de mandarse, con clave única: nunca se repite.
+  - **La Lambda tiene lo mínimo:** sus logs, `amplifygen3:Connect` sobre una sola rama del backend
+    (entra como `service_role` firmando con IAM) y `ses:SendEmail` solo desde el remitente. Los
+    logs no tienen mails ni nombres.
+  - **Estado:** creada en preview en modo prueba (`DRY_RUN`) y con la tarea diaria apagada. SES
+    está en sandbox: solo manda a direcciones verificadas.
+  - Pruebas: [`scripts/test-avisos.sh`](../scripts/test-avisos.sh) (seis donantes, cada regla).
 - **"¿Puedo donar?":** un asistente en Bedrock que responde dudas (tatuajes, medicamentos) **solo
   con los criterios oficiales**, citando la fuente y derivando siempre al banco.
 

@@ -1,0 +1,7 @@
+aws_account_id = "<TU_ACCOUNT_ID>"
+backend_url    = "<AMPLIFY_BACKEND_URL de preview>"
+app_url        = "https://<tu-preview>.amplify.app"
+from_email     = "<remitente@ejemplo.com>"
+# Arranca en modo prueba y con la tarea apagada: se prende a mano cuando todo esté verificado.
+dry_run          = true
+schedule_enabled = false

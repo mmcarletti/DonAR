@@ -7,6 +7,8 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
+    // Paquete generado de la Lambda de avisos (npm run build:avisos).
+    "functions/avisos/dist/**",
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
