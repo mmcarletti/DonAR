@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { backend } from '@/lib/backend-browser'
 import { showGroup, type StockLevel } from '@/lib/blood'
 import { daysBetween, formatDate, todayInCordoba } from '@/lib/format'
+import Booking, { type BankOption, type MyAppointment } from './Booking'
 import ProfileForm, { type Donor, type ProfileInput } from './ProfileForm'
 
 type Next = { last_donated_on: string | null; donations_last_year: number; yearly_max: number; next_possible_on: string }
@@ -22,7 +23,17 @@ type State =
   | { kind: 'loading' }
   | { kind: 'error'; message: string }
   | { kind: 'onboarding'; userId: string; name: string }
-  | { kind: 'ready'; userId: string; donor: Donor; next: Next; donations: Donation[]; needs: Need[] }
+  | {
+      kind: 'ready'
+      userId: string
+      donor: Donor
+      next: Next
+      donations: Donation[]
+      needs: Need[]
+      banks: BankOption[]
+      appointment: MyAppointment | null
+      isStaff: boolean
+    }
 
 const capitalize = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
 
@@ -39,7 +50,7 @@ async function load(): Promise<State | 'signed-out'> {
   if (!donorRes.data) return { kind: 'onboarding', userId: user.id, name: user.name ?? '' }
   const donor = donorRes.data
 
-  const [next, donations, needs] = await Promise.all([
+  const [next, donations, needs, banks, appointment, staff] = await Promise.all([
     db.rpc('my_next_donation').single(),
     db
       .from('donations')
@@ -54,8 +65,18 @@ async function load(): Promise<State | 'signed-out'> {
           .eq('bank.province', donor.province)
           .neq('level', 'normal')
       : Promise.resolve({ data: [], error: null }),
+    db.from('blood_banks').select('id, name, is_demo, appointment_channel').eq('province', donor.province).order('name'),
+    db
+      .from('appointments')
+      .select('id, slot_at, bank:blood_banks(name, address, city)')
+      .eq('donor_id', user.id)
+      .eq('status', 'reservado')
+      .gte('slot_at', new Date().toISOString())
+      .maybeSingle(),
+    db.from('bank_staff').select('bank_id').eq('user_id', user.id).limit(1),
   ])
-  if (next.error || donations.error || needs.error) return { kind: 'error', message: 'No pudimos cargar tu cuenta.' }
+  if (next.error || donations.error || needs.error || banks.error || appointment.error || staff.error)
+    return { kind: 'error', message: 'No pudimos cargar tu cuenta.' }
   return {
     kind: 'ready',
     userId: user.id,
@@ -63,6 +84,9 @@ async function load(): Promise<State | 'signed-out'> {
     next: next.data as Next,
     donations: donations.data as unknown as Donation[],
     needs: needs.data as unknown as Need[],
+    banks: banks.data,
+    appointment: appointment.data as unknown as MyAppointment | null,
+    isStaff: staff.data.length > 0,
   }
 }
 
@@ -130,6 +154,9 @@ function Dashboard({
   next,
   donations,
   needs,
+  banks,
+  appointment,
+  isStaff,
   onChange,
   onSignOut,
 }: Extract<State, { kind: 'ready' }> & { onChange: () => Promise<void>; onSignOut: () => void }) {
@@ -174,7 +201,7 @@ function Dashboard({
             Tu grupo está {urgent.length ? 'en nivel crítico' : 'bajo'} en {needs.map((n) => n.bank.name).join(', ')}.
           </p>
         )}
-        {canDonate && (
+        {canDonate && !appointment && (
           <Link className="btn" href="/">
             Ver dónde donar
           </Link>
@@ -184,6 +211,8 @@ function Dashboard({
           evalúan y deciden si podés donar ese día.
         </p>
       </section>
+
+      <Booking banks={banks} appointment={appointment} earliest={next.next_possible_on} onChange={onChange} />
 
       <Donations userId={userId} donations={donations} onChange={onChange} />
 
@@ -234,6 +263,17 @@ function Dashboard({
         )}
         <DeleteData userId={userId} onDone={onChange} />
       </section>
+
+      {isStaff && (
+        <section className="card staff-link">
+          <p>
+            <strong>Trabajás en un banco de sangre.</strong> Desde el panel actualizás el stock y registrás donaciones.
+          </p>
+          <Link className="btn" href="/banco">
+            Ir al panel del banco
+          </Link>
+        </section>
+      )}
 
       <p>
         <button className="btn-link" onClick={onSignOut}>

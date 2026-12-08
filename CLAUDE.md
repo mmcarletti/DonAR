@@ -48,6 +48,19 @@ npm run lint && npm run build
 - Pruebas de permisos: `scripts/test-rls.sh` (con el stack local prendido).
 - Región: us-east-1 (Amplify Gen 3 no está en sa-east-1). Perfil AWS: `f1var`.
 
+## Personal de bancos
+
+Una cuenta pasa a ser personal de un banco con una fila en `bank_staff` (los permisos salen de
+esa tabla, nunca del token). La persona tiene que registrarse y verificar su mail primero:
+
+```bash
+id=$(aws amplifygen3 local backend user get --email persona@banco.org --output json | jq -r .Id)
+aws amplifygen3 local db query "insert into public.bank_staff (user_id, bank_id) values ('$id', <bank_id>)"
+```
+
+En un ambiente desplegado, lo mismo con `backend user get --env <env>` y `db query --env <env>`
+(en `production`, con OK explícito). Cuando un banco cargue su stock real, sacarle `is_demo`.
+
 ## Criterios oficiales usados
 
 - Intervalo mínimo entre donaciones de sangre entera: 2 meses. Máximo por año: 4 (hombres) y

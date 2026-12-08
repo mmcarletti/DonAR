@@ -71,6 +71,7 @@ expect "B crea su perfil"                             '^201'      "$JB" POST /re
 expect "A no puede crear un perfil a nombre de B"     '^(403|409)' "$JA" POST /rest/donors "{\"user_id\":\"$SID\",\"display_name\":\"X\",\"province\":\"x\",\"city\":\"x\"}"
 expect "B ve solo su perfil, no el de A"              '^200 \[\{"display_name":"Beto"\}\]$' "$JB" GET '/rest/donors?select=display_name'
 expect "A reserva turno en el banco 1"                '^201'      "$JA" POST /rest/appointments "{\"bank_id\":$B1,\"slot_at\":\"2099-01-01T12:00:00Z\"}"
+expect "A no puede tener dos turnos activos"          '^(403|409)' "$JA" POST /rest/appointments "{\"bank_id\":$B1,\"slot_at\":\"2099-01-02T12:00:00Z\"}"
 expect "A no puede marcarse 'asistió'"                '^(403|409)' "$JA" PATCH "/rest/appointments?donor_id=eq.$AID" '{"status":"asistio"}'
 expect "B no ve el turno de A"                        '^200 \[\]$' "$JB" GET '/rest/appointments'
 expect "A no puede cambiar el stock"                  '^200 \[\]$' "$JA" PATCH "/rest/blood_stock?bank_id=eq.$B1" '{"level":"critico"}'
