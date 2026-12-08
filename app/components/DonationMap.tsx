@@ -7,6 +7,10 @@ import { latLngBounds } from 'leaflet'
 import type { BankWithStock, Drive } from '@/lib/data'
 import { directionsUrl, formatDateTime } from '@/lib/format'
 
+// Colores directos: la clase CSS en pathOptions no siempre llega al SVG en el build de producción.
+const BANK = { color: '#ffffff', weight: 3, fillColor: '#c8283a', fillOpacity: 1 }
+const DRIVE = { color: '#ffffff', weight: 2, fillColor: '#0b6e86', fillOpacity: 0.9 }
+
 function FitAll({ points }: { points: [number, number][] }) {
   const map = useMap()
   useEffect(() => {
@@ -33,7 +37,7 @@ export default function DonationMap({ banks, drives }: { banks: BankWithStock[];
           key={`d${d.id}`}
           center={[d.lat, d.lng]}
           radius={8}
-          pathOptions={{ className: 'mk-drive', weight: 2 }}
+          pathOptions={DRIVE}
         >
           <Popup>
             <strong>Colecta · {formatDateTime(d.starts_at)}</strong>
@@ -49,7 +53,7 @@ export default function DonationMap({ banks, drives }: { banks: BankWithStock[];
         </CircleMarker>
       ))}
       {banks.map((b) => (
-        <CircleMarker key={`b${b.id}`} center={[b.lat, b.lng]} radius={11} pathOptions={{ className: 'mk-bank', weight: 3 }}>
+        <CircleMarker key={`b${b.id}`} center={[b.lat, b.lng]} radius={11} pathOptions={BANK}>
           <Popup>
             <strong>{b.name}</strong>
             <br />

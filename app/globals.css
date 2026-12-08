@@ -420,7 +420,6 @@ a {
 
 .key-drive {
   background: var(--drive);
-  opacity: 0.85;
 }
 
 .map {
@@ -432,19 +431,6 @@ a {
 
 .map-loading {
   animation: pulse 1.4s ease-in-out infinite;
-}
-
-/* Leaflet dibuja los marcadores en SVG: se pintan con los tokens del tema */
-.mk-bank {
-  fill: var(--brand);
-  fill-opacity: 1;
-  stroke: var(--surface);
-}
-
-.mk-drive {
-  fill: var(--drive);
-  fill-opacity: 0.85;
-  stroke: var(--surface);
 }
 
 .leaflet-popup-content {
