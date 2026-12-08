@@ -43,3 +43,6 @@ next-env.d.ts
 
 .secrets/
 /amplify.local.json
+
+# entorno para generar los diagramas (docs/diagramas.py)
+/.venv-docs/
