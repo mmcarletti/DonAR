@@ -56,3 +56,5 @@ next-env.d.ts
 **/backend.tfbackend
 **/backend_override.tf
 /functions/avisos/dist/
+**/tfplan
+**/*.tfplan
